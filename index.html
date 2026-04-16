@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Konsulta Prof — Is Teaching for Me? Self-Assessment</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --teal: #1D9E75;
+    --teal-light: #E1F5EE;
+    --teal-dark: #085041;
+    --purple: #534AB7;
+    --purple-light: #EEEDFE;
+    --purple-dark: #26215C;
+    --coral: #D85A30;
+    --coral-light: #FAECE7;
+    --coral-dark: #4A1B0C;
+    --amber: #BA7517;
+    --amber-light: #FAEEDA;
+    --amber-dark: #412402;
+    --blue: #378ADD;
+    --blue-light: #E6F1FB;
+    --blue-dark: #042C53;
+    --text: #1a1a1a;
+    --text-muted: #666;
+    --text-faint: #999;
+    --border: rgba(0,0,0,0.1);
+    --bg: #fafaf8;
+    --white: #ffffff;
+    --radius: 12px;
+    --radius-sm: 8px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    font-size: 16px;
+  }
+
+  .page-header {
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    padding: 2.5rem 2rem 2rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .page-header::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--teal), var(--purple), var(--coral), var(--amber), var(--blue));
+  }
+
+  .show-label {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 8px;
+  }
+
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.6rem, 4vw, 2.4rem);
+    font-weight: 600;
+    color: var(--text);
+    line-height: 1.2;
+    margin-bottom: 10px;
+  }
+
+  .subtitle {
+    font-size: 15px;
+    color: var(--text-muted);
+    max-width: 520px;
+    margin: 0 auto 1.5rem;
+  }
+
+  .episode-badge {
+    display: inline-block;
+    background: var(--teal-light);
+    color: var(--teal-dark);
+    font-size: 12px;
+    font-weight: 500;
+    padding: 4px 14px;
+    border-radius: 20px;
+  }
+
+  .main {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 2rem 1.25rem 4rem;
+  }
+
+  /* INSTRUCTIONS BOX */
+  .instructions {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--teal);
+    border-radius: var(--radius);
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 2rem;
+  }
+
+  .instructions h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--teal-dark);
+    margin-bottom: 8px;
+  }
+
+  .instructions p {
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.7;
+  }
+
+  .instructions ul {
+    margin: 8px 0 0 1rem;
+    font-size: 14px;
+    color: var(--text-muted);
+  }
+
+  .instructions ul li {
+    margin-bottom: 4px;
+  }
+
+  /* PROGRESS */
+  .progress-wrap {
+    margin-bottom: 2rem;
+  }
+
+  .progress-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--text-faint);
+    margin-bottom: 6px;
+  }
+
+  .progress-track {
+    height: 5px;
+    background: #e8e8e4;
+    border-radius: 3px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--teal), var(--purple));
+    border-radius: 3px;
+    transition: width 0.4s ease;
+    width: 0%;
+  }
+
+  /* CRITERION BLOCK */
+  .criterion-block {
+    margin-bottom: 2rem;
+  }
+
+  .criterion-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+
+  .cnum {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 500;
+    flex-shrink: 0;
+  }
+
+  .ctitle {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .q-item {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1rem 1.25rem;
+    margin-bottom: 10px;
+    transition: border-color 0.2s;
+  }
+
+  .q-item.answered {
+    border-color: rgba(29,158,117,0.3);
+  }
+
+  .q-label {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  .q-text {
+    font-size: 14px;
+    color: var(--text);
+    line-height: 1.65;
+    margin-bottom: 12px;
+  }
+
+  .q-scale {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+
+  .scale-btn {
+    border: 1px solid var(--border);
+    background: transparent;
+    border-radius: 20px;
+    padding: 6px 14px;
+    font-size: 12.5px;
+    font-family: 'DM Sans', sans-serif;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: all 0.15s;
+    line-height: 1.3;
+  }
+
+  .scale-btn:hover {
+    background: var(--bg);
+    color: var(--text);
+    border-color: rgba(0,0,0,0.2);
+  }
+
+  .scale-btn.selected {
+    color: white;
+    border-color: transparent;
+    font-weight: 500;
+  }
+
+  .divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 1.75rem 0;
+  }
+
+  /* RESULT */
+  .result-box {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.75rem;
+    margin-top: 2rem;
+    display: none;
+  }
+
+  .result-box.visible { display: block; }
+
+  .result-top {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 4px;
+  }
+
+  .result-score {
+    font-family: 'Playfair Display', serif;
+    font-size: 42px;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .result-denom {
+    font-size: 18px;
+    color: var(--text-faint);
+  }
+
+  .result-range-label {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 500;
+    padding: 4px 12px;
+    border-radius: 20px;
+    margin-bottom: 14px;
+  }
+
+  .result-interpretation {
+    font-size: 14.5px;
+    color: var(--text);
+    line-height: 1.75;
+    margin-bottom: 1.5rem;
+    padding: 1rem 1.25rem;
+    background: var(--bg);
+    border-radius: var(--radius-sm);
+    border-left: 3px solid var(--teal);
+  }
+
+  .result-bars {
+    margin-bottom: 1.5rem;
+  }
+
+  .result-bars h3 {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-faint);
+    margin-bottom: 12px;
+  }
+
+  .bar-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+
+  .bar-label {
+    font-size: 12.5px;
+    color: var(--text-muted);
+    width: 170px;
+    flex-shrink: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .bar-track {
+    flex: 1;
+    height: 7px;
+    background: #ebebeb;
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .bar-fill {
+    height: 100%;
+    border-radius: 4px;
+    transition: width 0.6s ease;
+  }
+
+  .bar-val {
+    font-size: 12px;
+    color: var(--text-faint);
+    width: 30px;
+    text-align: right;
+  }
+
+  /* FURTHER REFLECTION */
+  .further-reflection {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.5rem 1.75rem;
+    margin-top: 1.25rem;
+  }
+
+  .further-reflection h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+
+  .further-reflection .fr-sub {
+    font-size: 13px;
+    color: var(--text-faint);
+    margin-bottom: 1.25rem;
+  }
+
+  .fr-item {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 14px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .fr-item:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+  }
+
+  .fr-num {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--teal-light);
+    color: var(--teal-dark);
+    font-size: 11px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .fr-text {
+    font-size: 14px;
+    color: var(--text);
+    line-height: 1.65;
+  }
+
+  /* FOOTER / COPYRIGHT */
+  .page-footer {
+    background: var(--white);
+    border-top: 1px solid var(--border);
+    padding: 2rem 1.25rem;
+    text-align: center;
+    max-width: 100%;
+  }
+
+  .copyright {
+    font-size: 12.5px;
+    color: var(--text-faint);
+    line-height: 1.8;
+    max-width: 600px;
+    margin: 0 auto 1rem;
+  }
+
+  .copyright strong {
+    color: var(--text-muted);
+    font-weight: 500;
+  }
+
+  .copyright a {
+    color: var(--teal);
+    text-decoration: none;
+  }
+
+  .copyright a:hover {
+    text-decoration: underline;
+  }
+
+  .cc-badge {
+    display: inline-block;
+    background: var(--teal-light);
+    color: var(--teal-dark);
+    font-size: 11px;
+    font-weight: 500;
+    padding: 4px 12px;
+    border-radius: 20px;
+    letter-spacing: 0.04em;
+    margin-top: 6px;
+  }
+
+  /* COLOR CLASSES */
+  .c1 { background: #E1F5EE; color: #085041; }
+  .c1s { background: #1D9E75; }
+  .c2 { background: #EEEDFE; color: #26215C; }
+  .c2s { background: #534AB7; }
+  .c3 { background: #FAECE7; color: #4A1B0C; }
+  .c3s { background: #D85A30; }
+  .c4 { background: #FAEEDA; color: #412402; }
+  .c4s { background: #BA7517; }
+  .c5 { background: #E6F1FB; color: #042C53; }
+  .c5s { background: #378ADD; }
+
+  .ql1 { color: #0F6E56; }
+  .ql2 { color: #534AB7; }
+  .ql3 { color: #993C1D; }
+  .ql4 { color: #854F0B; }
+  .ql5 { color: #185FA5; }
+
+  @media (max-width: 500px) {
+    .bar-label { width: 110px; font-size: 11.5px; }
+    .q-scale { gap: 6px; }
+    .scale-btn { font-size: 12px; padding: 5px 11px; }
+    h1 { font-size: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page-header">
+  <div class="show-label">Konsulta Prof · Episode 1</div>
+  <h1>Is Teaching for Me?</h1>
+  <p class="subtitle">A personal discernment tool for senior high school graduates considering Education as a college major.</p>
+  <span class="episode-badge">Self-Assessment · 10 Questions · ~5 minutes</span>
+</div>
+
+<div class="main">
+
+  <!-- INSTRUCTIONS -->
+  <div class="instructions">
+    <h2>How to use this tool</h2>
+    <p>This is not a test — there are no right or wrong answers. It is a <em>discernment exercise</em>: an invitation to pause, be honest with yourself, and see where you truly stand across five criteria for the teaching profession.</p>
+    <ul>
+      <li>Read each question carefully and choose the response that feels most true <em>right now</em>.</li>
+      <li>Don't overthink it — your first honest reaction matters more than your ideal answer.</li>
+      <li>Each criterion has two questions: a <em>Reflect</em> (personal memory) and a <em>Dig Deeper</em> (conviction check).</li>
+      <li>Your results and further reflection questions will appear after answering all 10 items.</li>
+    </ul>
+  </div>
+
+  <!-- PROGRESS -->
+  <div class="progress-wrap">
+    <div class="progress-meta">
+      <span>Your progress</span>
+      <span id="prog-count">0 of 10 answered</span>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" id="prog-fill"></div>
+    </div>
+  </div>
+
+  <!-- CRITERION 1 -->
+  <div class="criterion-block">
+    <div class="criterion-header">
+      <div class="cnum c1">1</div>
+      <span class="ctitle">Joy in the act of teaching</span>
+    </div>
+    <div class="q-item" id="qi-1a">
+      <div class="q-label ql1">Reflect</div>
+      <p class="q-text">Think of a time you explained something — anything — to a friend, a sibling, or a classmate. How did it feel when they finally got it?</p>
+      <div class="q-scale" data-q="1a">
+        <button class="scale-btn" data-v="1" data-color="#1D9E75">I felt nothing special</button>
+        <button class="scale-btn" data-v="2" data-color="#1D9E75">Mildly satisfied</button>
+        <button class="scale-btn" data-v="3" data-color="#1D9E75">Genuinely happy</button>
+        <button class="scale-btn" data-v="4" data-color="#1D9E75">It lit me up</button>
+      </div>
+    </div>
+    <div class="q-item" id="qi-1b">
+      <div class="q-label ql1">Dig deeper</div>
+      <p class="q-text">Do you find yourself looking for opportunities to explain or teach, even outside school — or does it feel more like a chore?</p>
+      <div class="q-scale" data-q="1b">
+        <button class="scale-btn" data-v="1" data-color="#1D9E75">Chore, honestly</button>
+        <button class="scale-btn" data-v="2" data-color="#1D9E75">Depends on my mood</button>
+        <button class="scale-btn" data-v="3" data-color="#1D9E75">I seek it out sometimes</button>
+        <button class="scale-btn" data-v="4" data-color="#1D9E75">I always look for it</button>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- CRITERION 2 -->
+  <div class="criterion-block">
+    <div class="criterion-header">
+      <div class="cnum c2">2</div>
+      <span class="ctitle">Enthusiasm for educational research</span>
+    </div>
+    <div class="q-item" id="qi-2a">
+      <div class="q-label ql2">Reflect</div>
+      <p class="q-text">When you struggle to understand something, are you more curious about why it was hard to grasp — or do you just move on once you get the answer?</p>
+      <div class="q-scale" data-q="2a">
+        <button class="scale-btn" data-v="1" data-color="#534AB7">I just move on</button>
+        <button class="scale-btn" data-v="2" data-color="#534AB7">Rarely wonder about it</button>
+        <button class="scale-btn" data-v="3" data-color="#534AB7">Sometimes curious about it</button>
+        <button class="scale-btn" data-v="4" data-color="#534AB7">I find that more interesting</button>
+      </div>
+    </div>
+    <div class="q-item" id="qi-2b">
+      <div class="q-label ql2">Dig deeper</div>
+      <p class="q-text">Have you ever read about learning styles, memory, or how people understand things — not because it was assigned, but because you wanted to?</p>
+      <div class="q-scale" data-q="2b">
+        <button class="scale-btn" data-v="1" data-color="#534AB7">Not really</button>
+        <button class="scale-btn" data-v="2" data-color="#534AB7">Once or twice</button>
+        <button class="scale-btn" data-v="3" data-color="#534AB7">A few times, yes</button>
+        <button class="scale-btn" data-v="4" data-color="#534AB7">Yes, I go deep on this</button>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- CRITERION 3 -->
+  <div class="criterion-block">
+    <div class="criterion-header">
+      <div class="cnum c3">3</div>
+      <span class="ctitle">Sense of communal debt and giving back</span>
+    </div>
+    <div class="q-item" id="qi-3a">
+      <div class="q-label ql3">Reflect</div>
+      <p class="q-text">Name one teacher, mentor, or community elder who helped shape who you are. Do you feel a pull to pass that forward to the next generation?</p>
+      <div class="q-scale" data-q="3a">
+        <button class="scale-btn" data-v="1" data-color="#D85A30">Not particularly</button>
+        <button class="scale-btn" data-v="2" data-color="#D85A30">Vaguely, yes</button>
+        <button class="scale-btn" data-v="3" data-color="#D85A30">Fairly strongly</button>
+        <button class="scale-btn" data-v="4" data-color="#D85A30">It's a real conviction</button>
+      </div>
+    </div>
+    <div class="q-item" id="qi-3b">
+      <div class="q-label ql3">Dig deeper</div>
+      <p class="q-text">When you imagine your future career, does the idea of shaping young people's lives feel meaningful — or is it more about job security and summers off?</p>
+      <div class="q-scale" data-q="3b">
+        <button class="scale-btn" data-v="1" data-color="#D85A30">Mostly practical reasons</button>
+        <button class="scale-btn" data-v="2" data-color="#D85A30">Mix of both</button>
+        <button class="scale-btn" data-v="3" data-color="#D85A30">Meaning matters more</button>
+        <button class="scale-btn" data-v="4" data-color="#D85A30">Deeply meaningful to me</button>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- CRITERION 4 -->
+  <div class="criterion-block">
+    <div class="criterion-header">
+      <div class="cnum c4">4</div>
+      <span class="ctitle">Passion for lifelong learning</span>
+    </div>
+    <div class="q-item" id="qi-4a">
+      <div class="q-label ql4">Reflect</div>
+      <p class="q-text">Outside of school requirements, what have you learned in the past year — a skill, a craft, a language, a YouTube rabbit hole you went deep on?</p>
+      <div class="q-scale" data-q="4a">
+        <button class="scale-btn" data-v="1" data-color="#BA7517">Nothing comes to mind</button>
+        <button class="scale-btn" data-v="2" data-color="#BA7517">One or two small things</button>
+        <button class="scale-btn" data-v="3" data-color="#BA7517">Several things, yes</button>
+        <button class="scale-btn" data-v="4" data-color="#BA7517">I'm always learning something</button>
+      </div>
+    </div>
+    <div class="q-item" id="qi-4b">
+      <div class="q-label ql4">Dig deeper</div>
+      <p class="q-text">Do you believe that what you learn outside the classroom — hobbies, informal skills, life experience — makes you a richer, more interesting person to learn from?</p>
+      <div class="q-scale" data-q="4b">
+        <button class="scale-btn" data-v="1" data-color="#BA7517">Not sure about that</button>
+        <button class="scale-btn" data-v="2" data-color="#BA7517">I guess so</button>
+        <button class="scale-btn" data-v="3" data-color="#BA7517">Yes, I believe that</button>
+        <button class="scale-btn" data-v="4" data-color="#BA7517">Deeply, yes</button>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- CRITERION 5 -->
+  <div class="criterion-block">
+    <div class="criterion-header">
+      <div class="cnum c5">5</div>
+      <span class="ctitle">Humility before life's teachable moments</span>
+    </div>
+    <div class="q-item" id="qi-5a">
+      <div class="q-label ql5">Reflect</div>
+      <p class="q-text">How do you feel when you get something wrong in front of others — embarrassed and closed off, or uncomfortable but willing to sit with it?</p>
+      <div class="q-scale" data-q="5a">
+        <button class="scale-btn" data-v="1" data-color="#378ADD">I shut down</button>
+        <button class="scale-btn" data-v="2" data-color="#378ADD">I get defensive at first</button>
+        <button class="scale-btn" data-v="3" data-color="#378ADD">Uncomfortable, but I sit with it</button>
+        <button class="scale-btn" data-v="4" data-color="#378ADD">I lean into it</button>
+      </div>
+    </div>
+    <div class="q-item" id="qi-5b">
+      <div class="q-label ql5">Dig deeper</div>
+      <p class="q-text">Can you think of a time a younger person, a student, or someone you were supposed to be teaching actually taught you something? How did that feel?</p>
+      <div class="q-scale" data-q="5b">
+        <button class="scale-btn" data-v="1" data-color="#378ADD">Awkward or threatening</button>
+        <button class="scale-btn" data-v="2" data-color="#378ADD">Caught me off guard</button>
+        <button class="scale-btn" data-v="3" data-color="#378ADD">Surprising and good</button>
+        <button class="scale-btn" data-v="4" data-color="#378ADD">One of my favorite moments</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- RESULT BOX -->
+  <div class="result-box" id="result-box">
+    <div class="result-top">
+      <span class="result-score" id="result-score"></span>
+      <span class="result-denom">/ 40</span>
+    </div>
+    <div class="result-range-label" id="result-range-label"></div>
+
+    <div class="result-interpretation" id="result-interpretation"></div>
+
+    <div class="result-bars">
+      <h3>Your profile by criterion</h3>
+      <div id="result-bars-inner"></div>
+    </div>
+
+    <!-- FURTHER REFLECTION -->
+    <div class="further-reflection" id="further-reflection">
+      <h3>For further reflection</h3>
+      <p class="fr-sub">Sit with these questions over the next few days. There are no deadlines here.</p>
+      <div id="fr-items"></div>
+    </div>
+  </div>
+
+</div>
+
+<!-- FOOTER / COPYRIGHT -->
+<div class="page-footer">
+  <p class="copyright">
+    <strong>Konsulta Prof — Episode 1: Is Teaching for Me?</strong><br>
+    This self-assessment tool was developed for educational and vocational discernment purposes. It is intended for personal, non-commercial use by senior high school graduates and students exploring the teaching profession.<br><br>
+    © 2025 Konsulta Prof. All rights reserved. This material may be shared freely for educational purposes with proper attribution. Reproduction for commercial purposes, modification, or distribution without permission is prohibited.<br><br>
+    This tool does not constitute professional career counseling.<br><br>
+    <strong>Done with the tool and sat with the further reflection questions?</strong> Head back to the comments section of the Konsulta Prof Episode 1 video and share your takeaways — what surprised you, what confirmed something you already felt, or what new questions came up for you. Your reflection might be exactly what another viewer needs to read.
+  </p>
+  <span class="cc-badge">Free for educational sharing with attribution</span>
+</div>
+
+<script>
+  const answers = {};
+  const totalQ = 10;
+  const criteriaLabels = ["Joy in teaching","Educational research","Giving back","Lifelong learning","Humility"];
+  const criteriaColors = ["#1D9E75","#534AB7","#D85A30","#BA7517","#378ADD"];
+  const criteriaKeys = [["1a","1b"],["2a","2b"],["3a","3b"],["4a","4b"],["5a","5b"]];
+
+  const interpretations = {
+    high: {
+      label: "Strong resonance with teaching",
+      labelBg: "#E1F5EE",
+      labelColor: "#085041",
+      text: "Your responses point strongly toward teaching as a genuine calling. You don't just like the idea of being a teacher — you already think and feel like one. The joy is there, the curiosity is there, and so is the sense of purpose. The next step is not to convince yourself further, but to learn what the profession actually demands — its challenges, its rhythms, and its rewards — so that your commitment is grounded in reality, not just idealism."
+    },
+    mid_high: {
+      label: "Growing alignment with teaching",
+      labelBg: "#EEEDFE",
+      labelColor: "#26215C",
+      text: "Several of these criteria resonate with you strongly, even if not all of them do yet. That is completely normal — discernment is a process, not a moment. Some qualities deepen with experience and exposure. Pay attention to which criteria scored lower: those are not disqualifiers. They are invitations to explore further, ask harder questions, and perhaps seek out teachers or education students whose stories you can learn from."
+    },
+    mid: {
+      label: "Still exploring — keep going",
+      labelBg: "#FAEEDA",
+      labelColor: "#412402",
+      text: "You may be drawn to education for some reasons but uncertain about others — and that honest tension is worth taking seriously. This is not a closed door. It is an invitation to dig deeper before committing. Consider what originally drew you to education, whether those reasons align with who you want to become, and whether there are experiences — tutoring, volunteering, observing a class — that could help you test your instincts more concretely."
+    },
+    low: {
+      label: "Worth exploring other paths too",
+      labelBg: "#FAECE7",
+      labelColor: "#4A1B0C",
+      text: "Your responses suggest that teaching may not be your strongest calling right now — and knowing that is just as valuable as knowing you are suited for it. Discernment works both ways. There are many ways to serve your community, pursue learning, and make a difference without standing in front of a classroom. This result is not a verdict; it is a starting point for a broader conversation about who you are and where you are meant to go."
+    }
+  };
+
+  const furtherQuestions = {
+    high: [
+      "If you became a teacher, who is the specific kind of student you most want to reach — and why that student?",
+      "What subject or age group do you feel most called to teach, and what does that tell you about your values?",
+      "Teaching comes with real challenges — low pay, heavy workload, emotional labor. Which of these feels most daunting to you, and are you willing to work through it?",
+      "Who is a teacher in your life who modeled what you want to become? What specific quality of theirs do you want to carry forward?",
+      "If you could change one thing about how education works in the Philippines right now, what would it be — and does your answer excite you or exhaust you?"
+    ],
+    mid_high: [
+      "Which of the five criteria felt least like you — and is that because it doesn't fit, or because you haven't had the chance to develop it yet?",
+      "Have you spent any time around teachers, classrooms, or schools outside of being a student? What did you observe?",
+      "What would you need to see or experience in the next year to feel more confident about this decision?",
+      "Is there someone in your life — a teacher, a mentor, a family member in education — whose honest perspective you haven't asked for yet?",
+      "What is the version of teaching that excites you most — and what is the version that worries you?"
+    ],
+    mid: [
+      "Set aside the career label for a moment: what kind of work do you want to do every day, and does teaching match that?",
+      "Are there aspects of education — curriculum design, mentorship, community work, educational research — that interest you more than classroom teaching itself?",
+      "What did you originally imagine when you thought about taking Education? Has anything in this exercise shifted that image?",
+      "Who do you know who chose a path they were unsure about and found their way into it — and who chose a path they were unsure about and regretted it?",
+      "If not Education, what else is genuinely calling you — and what is holding you back from exploring that honestly?"
+    ],
+    low: [
+      "What is it about teaching that drew you to consider it in the first place — and is that reason still real for you?",
+      "Are there other ways to contribute to education — policy, nonprofit work, curriculum writing, education technology — that might fit you better than classroom teaching?",
+      "What kind of work makes you lose track of time? Does any part of teaching overlap with that?",
+      "What does your community need that you feel uniquely positioned to provide — and is teaching the best vehicle for that?",
+      "If a close friend who knew you well heard you were considering Education, what would they say — and would they be surprised?"
+    ]
+  };
+
+  function getRange(pct) {
+    if (pct >= 80) return 'high';
+    if (pct >= 60) return 'mid_high';
+    if (pct >= 40) return 'mid';
+    return 'low';
+  }
+
+  function updateProgress() {
+    const count = Object.keys(answers).length;
+    document.getElementById("prog-count").textContent = count + " of " + totalQ + " answered";
+    document.getElementById("prog-fill").style.width = Math.round((count / totalQ) * 100) + "%";
+    if (count === totalQ) showResult();
+  }
+
+  document.querySelectorAll(".q-scale").forEach(scale => {
+    scale.querySelectorAll(".scale-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const q = scale.dataset.q;
+        const v = parseInt(btn.dataset.v);
+        const color = btn.dataset.color;
+        scale.querySelectorAll(".scale-btn").forEach(b => {
+          b.classList.remove("selected");
+          b.style.background = "";
+          b.style.color = "";
+          b.style.borderColor = "";
+        });
+        btn.classList.add("selected");
+        btn.style.background = color;
+        btn.style.color = "white";
+        btn.style.borderColor = color;
+        answers[q] = v;
+        const qItem = scale.closest(".q-item");
+        if (qItem) qItem.classList.add("answered");
+        updateProgress();
+      });
+    });
+  });
+
+  function showResult() {
+    const total_score = Object.values(answers).reduce((a, b) => a + b, 0);
+    const pct = Math.round((total_score / 40) * 100);
+    const range = getRange(pct);
+    const interp = interpretations[range];
+    const questions = furtherQuestions[range];
+
+    document.getElementById("result-score").textContent = total_score;
+
+    const labelEl = document.getElementById("result-range-label");
+    labelEl.textContent = interp.label;
+    labelEl.style.background = interp.labelBg;
+    labelEl.style.color = interp.labelColor;
+    labelEl.style.padding = "4px 14px";
+    labelEl.style.borderRadius = "20px";
+    labelEl.style.fontSize = "12px";
+    labelEl.style.fontWeight = "500";
+    labelEl.style.display = "inline-block";
+    labelEl.style.marginBottom = "14px";
+
+    document.getElementById("result-interpretation").textContent = interp.text;
+
+    const barsEl = document.getElementById("result-bars-inner");
+    barsEl.innerHTML = "";
+    criteriaKeys.forEach((keys, i) => {
+      const cScore = keys.reduce((s, k) => s + (answers[k] || 0), 0);
+      const cPct = Math.round((cScore / 8) * 100);
+      barsEl.innerHTML += `<div class="bar-row">
+        <span class="bar-label">${criteriaLabels[i]}</span>
+        <div class="bar-track"><div class="bar-fill" style="width:${cPct}%; background:${criteriaColors[i]};"></div></div>
+        <span class="bar-val">${cScore}/8</span>
+      </div>`;
+    });
+
+    const frEl = document.getElementById("fr-items");
+    frEl.innerHTML = "";
+    questions.forEach((q, i) => {
+      frEl.innerHTML += `<div class="fr-item">
+        <div class="fr-num">${i + 1}</div>
+        <p class="fr-text">${q}</p>
+      </div>`;
+    });
+
+    const box = document.getElementById("result-box");
+    box.classList.add("visible");
+    setTimeout(() => {
+      box.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 200);
+  }
+</script>
+</body>
+</html>
